@@ -1,11 +1,11 @@
 {
   "version": 1,
   "weddingId": "etienne-hannah-2026",
-  "exportedAt": "2026-11-29T12:00:59.073Z",
+  "exportedAt": "2026-11-29T12:57:26.328Z",
   "settings": {
     "id": "current",
-    "applicationName": "Wedding Guest Manager",
     "weddingId": "etienne-hannah-2026",
+    "applicationName": "Wedding Guest Manager",
     "brideName": "Hannah",
     "groomName": "Étienne",
     "weddingDate": "2026-12-26",
@@ -15,13 +15,13 @@
     "contactEmail": "etienneiget5@gmail.com",
     "airtelMoneyNumber": "0 998 098 340",
     "lumicashNumber": "67 57 30 88",
+    "welcomeMessage": "Nous sommes ravis de vous compter parmi nos invités. Merci de confirmer votre présence !",
+    "invitationMessageTemplate": "M./Mme. {familyName},\n\nLa famille Igugu Kuderha Denis et Madiya Mukendji Clémentine a le réel plaisir de vous inviter à honorer de votre présence les cérémonies de mariage de leur fils, Etienne Igugu, qui s’unira pour la vie à sa bien-aimée, Hannah Kadwidwi, fille de Bahizire Kadwidwi Dieudonné et de Tankwinja Yvonne, {date}.\n\nVotre invitation : {invitationNumber}\nNombre de personnes autorisées : {maxPeople}\n\nPAS D’ENFANT\n\nCliquez sur ce lien pour consulter votre invitation, découvrir le programme et confirmer votre présence :\n\n{link}\n\nVotre présence à leurs côtés sera pour eux une grande joie et un précieux témoignage de votre affection.",
+    "receptionTime": "18:00",
     "currency": "USD",
     "primaryColor": "#b8860b",
     "logoSrc": "/images/img-1795953437069-l0i51y.jpg",
     "heroPhotoSrc": "/images/img-1790183714780-7kdob7.png",
-    "welcomeMessage": "Nous sommes ravis de vous compter parmi nos invités. Merci de confirmer votre présence !",
-    "invitationMessageTemplate": "M./Mme. {familyName},\n\nLa famille Igugu Kuderha Denis et Madiya Mukendji Clémentine a le réel plaisir de vous inviter à honorer de votre présence les cérémonies de mariage de leur fils, Etienne Igugu, qui s’unira pour la vie à sa bien-aimée, Hannah Kadwidwi, fille de Bahizire Kadwidwi Dieudonné et de Tankwinja Yvonne, {date}.\n\nVotre invitation : {invitationNumber}\nNombre de personnes autorisées : {maxPeople}\n\nPAS D’ENFANT\n\nCliquez sur ce lien pour consulter votre invitation, découvrir le programme et confirmer votre présence :\n\n{link}\n\nVotre présence à leurs côtés sera pour eux une grande joie et un précieux témoignage de votre affection.",
-    "receptionTime": "18:00",
     "events": {
       "dot": {
         "date": "2026-12-23",
@@ -380,6 +380,96 @@
       "contactPhone": "+243826629552",
       "createdAt": 1794284104184,
       "updatedAt": 1794284104184
+    },
+    {
+      "id": "6135a21e-f763-4b02-abd0-772238f4f025",
+      "invitationNumber": "INV-032",
+      "familyName": "Olive",
+      "maxPeople": 2,
+      "qrToken": "71443a89a00be2b96ec579a067a18d1d",
+      "contactPhone": "+25761504821",
+      "createdAt": 1795954231717,
+      "updatedAt": 1795954231717
+    },
+    {
+      "id": "a04aea8b-8f30-402a-9942-6d9417dc0f1d",
+      "invitationNumber": "INV-033",
+      "familyName": "Dr. Delphin",
+      "maxPeople": 2,
+      "qrToken": "ffe463d6925d27905e25e869a06c10fe",
+      "contactPhone": "+243995256319",
+      "createdAt": 1795954295217,
+      "updatedAt": 1795954295217
+    },
+    {
+      "id": "4f911c7a-d684-4941-955c-a6c86e8d2982",
+      "invitationNumber": "INV-034",
+      "familyName": "Prof Christian",
+      "maxPeople": 2,
+      "qrToken": "c6bbb0cb00422d79531e1fe5a6828d6b",
+      "contactPhone": "+243832606997",
+      "createdAt": 1795954380466,
+      "updatedAt": 1795954380466
+    },
+    {
+      "id": "2d079f58-54ff-4ee2-b87e-fbc48dc402e0",
+      "invitationNumber": "INV-035",
+      "familyName": "Roger Mugaruka",
+      "maxPeople": 2,
+      "qrToken": "7518e8951a65a2c0b86fea620c95de03",
+      "contactPhone": "+33678108929",
+      "createdAt": 1795954526923,
+      "updatedAt": 1795954526923
+    },
+    {
+      "id": "d733efc6-98ad-4641-b519-6b41981d9b77",
+      "invitationNumber": "INV-036",
+      "familyName": "Eustache Katabana",
+      "maxPeople": 2,
+      "qrToken": "31a99babfb8ab02b3ef7c2544689cb29",
+      "contactPhone": "+25779580088",
+      "createdAt": 1795955297138,
+      "updatedAt": 1795955297138
+    },
+    {
+      "id": "e3330eb1-9315-4ad3-a952-92594faaf0a0",
+      "invitationNumber": "INV-037",
+      "familyName": "Jean DeLa Croix Wilondja",
+      "maxPeople": 2,
+      "qrToken": "7b1c685d333d0a32685bd9fc9e44a169",
+      "contactPhone": "+243993342947",
+      "createdAt": 1795955348864,
+      "updatedAt": 1795955348864
+    },
+    {
+      "id": "f61e1169-0074-4510-8327-780471275fdc",
+      "invitationNumber": "INV-038",
+      "familyName": "Henry Ngongo",
+      "maxPeople": 2,
+      "qrToken": "5ff500346a464a4aca1340e7240e237c",
+      "contactPhone": "+243995157604",
+      "createdAt": 1795955470567,
+      "updatedAt": 1795955470567
+    },
+    {
+      "id": "eb786eac-20e0-41ba-9424-220a9799fd8b",
+      "invitationNumber": "INV-039",
+      "familyName": "Jospin Ngongo & Mauwa Biaru",
+      "maxPeople": 2,
+      "qrToken": "70c89e22f08f92a25158f4a43e1ca0ef",
+      "contactPhone": "+243979050124",
+      "createdAt": 1795955536237,
+      "updatedAt": 1795955536237
+    },
+    {
+      "id": "f17a6c41-4276-470d-9482-5fff556c5d81",
+      "invitationNumber": "INV-040",
+      "familyName": "Rizo Safari",
+      "maxPeople": 2,
+      "qrToken": "85ad9ec1736f9dee763a2d2fe7828f31",
+      "contactPhone": "+243997235747",
+      "createdAt": 1795955577842,
+      "updatedAt": 1795955577842
     }
   ],
   "guests": [
@@ -767,6 +857,87 @@
       "submittedAt": null,
       "note": null,
       "updatedAt": 1794284104184
+    },
+    {
+      "id": "6135a21e-f763-4b02-abd0-772238f4f025",
+      "invitationId": "6135a21e-f763-4b02-abd0-772238f4f025",
+      "status": "pending",
+      "attendingCount": 0,
+      "submittedAt": null,
+      "note": null,
+      "updatedAt": 1795954231717
+    },
+    {
+      "id": "a04aea8b-8f30-402a-9942-6d9417dc0f1d",
+      "invitationId": "a04aea8b-8f30-402a-9942-6d9417dc0f1d",
+      "status": "pending",
+      "attendingCount": 0,
+      "submittedAt": null,
+      "note": null,
+      "updatedAt": 1795954295217
+    },
+    {
+      "id": "4f911c7a-d684-4941-955c-a6c86e8d2982",
+      "invitationId": "4f911c7a-d684-4941-955c-a6c86e8d2982",
+      "status": "pending",
+      "attendingCount": 0,
+      "submittedAt": null,
+      "note": null,
+      "updatedAt": 1795954380466
+    },
+    {
+      "id": "2d079f58-54ff-4ee2-b87e-fbc48dc402e0",
+      "invitationId": "2d079f58-54ff-4ee2-b87e-fbc48dc402e0",
+      "status": "pending",
+      "attendingCount": 0,
+      "submittedAt": null,
+      "note": null,
+      "updatedAt": 1795954526923
+    },
+    {
+      "id": "d733efc6-98ad-4641-b519-6b41981d9b77",
+      "invitationId": "d733efc6-98ad-4641-b519-6b41981d9b77",
+      "status": "pending",
+      "attendingCount": 0,
+      "submittedAt": null,
+      "note": null,
+      "updatedAt": 1795955297138
+    },
+    {
+      "id": "e3330eb1-9315-4ad3-a952-92594faaf0a0",
+      "invitationId": "e3330eb1-9315-4ad3-a952-92594faaf0a0",
+      "status": "pending",
+      "attendingCount": 0,
+      "submittedAt": null,
+      "note": null,
+      "updatedAt": 1795955348864
+    },
+    {
+      "id": "f61e1169-0074-4510-8327-780471275fdc",
+      "invitationId": "f61e1169-0074-4510-8327-780471275fdc",
+      "status": "pending",
+      "attendingCount": 0,
+      "submittedAt": null,
+      "note": null,
+      "updatedAt": 1795955470567
+    },
+    {
+      "id": "eb786eac-20e0-41ba-9424-220a9799fd8b",
+      "invitationId": "eb786eac-20e0-41ba-9424-220a9799fd8b",
+      "status": "pending",
+      "attendingCount": 0,
+      "submittedAt": null,
+      "note": null,
+      "updatedAt": 1795955536237
+    },
+    {
+      "id": "f17a6c41-4276-470d-9482-5fff556c5d81",
+      "invitationId": "f17a6c41-4276-470d-9482-5fff556c5d81",
+      "status": "pending",
+      "attendingCount": 0,
+      "submittedAt": null,
+      "note": null,
+      "updatedAt": 1795955577842
     }
   ],
   "tables": [
