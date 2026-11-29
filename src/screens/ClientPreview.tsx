@@ -116,8 +116,11 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
 
   const submitRsvp = () => {
     if (!foundInv) return;
-    if (status === 'confirmed' && people.slice(0, attendingCount).some((person) => !person.beverageId)) {
-      setBeverageError('Veuillez choisir une boisson pour chaque personne avant de valider.');
+    if (status === 'confirmed' && people.slice(0, attendingCount).some((person, index) => {
+      const firstName = index === 0 ? primaryGuestFirstName || person.firstName : person.firstName;
+      return !firstName.trim() || !person.beverageId;
+    })) {
+      setBeverageError('Veuillez compléter le nom et choisir une boisson pour chaque personne avant de valider.');
       setShowGuestDetails(true);
       return;
     }
@@ -189,6 +192,15 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
     : [];
   const envelopeGuestName = linkedGuestNames.join(' & ') || linkedInvitation?.familyName || 'Votre invitation';
   const primaryGuestFirstName = linkedInvitation?.familyName ?? people[0]?.firstName ?? '';
+  const enteredGuestNames = people
+    .slice(0, attendingCount)
+    .map((person, index) => (index === 0 ? primaryGuestFirstName || person.firstName : person.firstName).trim())
+    .filter(Boolean)
+    .join(', ');
+  const detailsComplete = status !== 'confirmed' || people.slice(0, attendingCount).every((person, index) => {
+    const firstName = index === 0 ? primaryGuestFirstName || person.firstName : person.firstName;
+    return firstName.trim().length > 0 && person.beverageId.length > 0;
+  });
 
   if (isGuestMode && !invitationOpened) {
     return (
@@ -569,7 +581,7 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
                 >
                   <span>
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#ead8cc]">Détails de votre présence</span>
-                    <span className="mt-1 block text-sm text-white">{attendingCount} personne{attendingCount > 1 ? 's' : ''} — {people.slice(0, attendingCount).filter((person) => person.firstName.trim()).length} nom(s) renseigné(s)</span>
+                    <span className="mt-1 block break-words text-sm text-white">{attendingCount} personne{attendingCount > 1 ? 's' : ''} — {enteredGuestNames || 'Aucun nom renseigné'}</span>
                   </span>
                   <span className="text-sm font-medium text-[#f0c79e]">Modifier</span>
                 </button>
@@ -656,8 +668,8 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
                     <button
                       type="button"
                       onClick={() => {
-                        if (people.slice(0, attendingCount).some((person) => !person.beverageId)) {
-                          setBeverageError('Veuillez choisir une boisson pour chaque personne avant de valider.');
+                        if (!detailsComplete) {
+                          setBeverageError('Veuillez compléter le nom et choisir une boisson pour chaque personne avant de valider.');
                           return;
                         }
                         setBeverageError('');
@@ -684,9 +696,12 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
 
               <button
                 onClick={submitRsvp}
-                className="min-h-12 w-full rounded-lg bg-gold-500 px-6 py-3.5 font-medium text-white transition-colors hover:bg-gold-600"
+                disabled={!detailsComplete}
+                className={`min-h-12 w-full rounded-lg px-6 py-3.5 font-medium text-white transition-colors ${
+                  detailsComplete ? 'bg-gold-500 hover:bg-gold-600' : 'cursor-not-allowed bg-white/20 text-white/50'
+                }`}
               >
-                Confirmer ma réponse
+                {detailsComplete ? 'Confirmer ma réponse' : 'Complétez les sélections'}
               </button>
             </div>
           )}
