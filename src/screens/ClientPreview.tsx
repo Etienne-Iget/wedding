@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Heart, MapPin, Clock, Calendar, Check, X, Minus, Wine, Mail, Flower2 } from 'lucide-react';
-import { useSettings, useInvitations, useGuests, useRsvps, useBeverages } from '@/hooks/useLiveData';
+import { useSettings, useInvitations, useGuests, useRsvps, useBeverages, useTables } from '@/hooks/useLiveData';
 import { useStore } from '@/store/StoreContext';
 import { generateQrDataUrl } from '@/lib/pdf';
 import type { WeddingEvent, RsvpStatus } from '@/types';
@@ -40,6 +40,7 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
   const guests = useGuests();
   const rsvps = useRsvps();
   const beverages = useBeverages();
+  const tables = useTables();
   const { upsertRsvp, addGuest, updateGuest } = useStore();
 
   const [search, setSearch] = useState('');
@@ -546,7 +547,41 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
             </div>
           )}
 
-          {foundInv && !submitted && (
+          {foundInv && !submitted && rsvpByInv.get(foundInv)?.status === 'confirmed' && (
+            <div className="mx-auto w-full max-w-xl space-y-5 rounded-2xl border border-[#d4bb95]/30 bg-[#fffaf1]/[0.08] p-5 sm:row-start-2 sm:p-7">
+              <div className="text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage-500/20">
+                  <Check size={28} className="text-sage-300" />
+                </div>
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#e6c6ad]">Présence confirmée</p>
+                <h3 className="mt-1 font-display text-3xl text-white">Votre accueil est préparé</h3>
+              </div>
+              <div className="space-y-3">
+                {invGuests.length > 0 ? invGuests.map((guest) => {
+                  const beverage = beverages.find((item) => item.id === guest.beverageId);
+                  const table = tables.find((item) => item.id === guest.tableId);
+                  return (
+                    <div key={guest.id} className="rounded-xl border border-white/15 bg-white/[0.08] p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="font-medium text-white">{guest.firstName} {guest.lastName}</p>
+                        <span className="rounded-full bg-[#dce6d8] px-2.5 py-1 text-xs font-semibold text-[#365443]">Confirmé</span>
+                      </div>
+                      <div className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+                        <p className="text-[#ead8cc]">Boisson<br /><strong className="text-white">{beverage?.name ?? 'En attente'}</strong></p>
+                        <p className="text-[#ead8cc]">Table<br /><strong className="text-white">{table?.name ?? 'En attente'}</strong></p>
+                        <p className="text-[#ead8cc]">Place<br /><strong className="text-white">{guest.seatNumber ?? 'En attente'}</strong></p>
+                      </div>
+                    </div>
+                  );
+                }) : (
+                  <p className="rounded-xl bg-white/[0.08] p-4 text-center text-sm text-[#ead8cc]">Les détails des invités seront affichés ici.</p>
+                )}
+              </div>
+              <p className="text-center text-xs leading-5 text-[#ead8cc]">La table et la place apparaîtront dès que l’organisation les aura attribuées.</p>
+            </div>
+          )}
+
+          {foundInv && !submitted && rsvpByInv.get(foundInv)?.status !== 'confirmed' && (
             <div className="space-y-6 sm:row-start-2">
               <div className="text-center">
                 <h3 className="font-display text-2xl text-white">
