@@ -1,7 +1,7 @@
 {
   "version": 1,
   "weddingId": "etienne-hannah-2026",
-  "exportedAt": "2026-11-29T12:57:26.328Z",
+  "exportedAt": "2026-11-29T14:23:15.790Z",
   "settings": {
     "id": "current",
     "weddingId": "etienne-hannah-2026",
@@ -364,12 +364,12 @@
     {
       "id": "cc540026-944f-49a2-924a-619e99cda973",
       "invitationNumber": "INV-030",
-      "familyName": "Inamahoro Flour",
+      "familyName": "Inamahoro Flower",
       "maxPeople": 2,
       "qrToken": "c845ddc5dda96b6a40ff429e25f72ca9",
       "contactPhone": "+25767772389",
       "createdAt": 1794284031405,
-      "updatedAt": 1794288693792
+      "updatedAt": 1795959179023
     },
     {
       "id": "ee951f33-5dd9-4fe0-99d3-228771c237c9",
@@ -737,9 +737,9 @@
       "invitationId": "d6900004-dc36-4c30-8481-fea352bc101e",
       "status": "pending",
       "attendingCount": 0,
-      "submittedAt": null,
+      "submittedAt": 1795959333875,
       "note": null,
-      "updatedAt": 1794282859603
+      "updatedAt": 1795959478470
     },
     {
       "id": "c43334ad-bb2e-4e6b-b5d0-245baf9dbf14",
@@ -926,9 +926,9 @@
       "invitationId": "eb786eac-20e0-41ba-9424-220a9799fd8b",
       "status": "pending",
       "attendingCount": 0,
-      "submittedAt": null,
-      "note": null,
-      "updatedAt": 1795955536237
+      "submittedAt": 1795959084140,
+      "note": "A l'approche de votre mariage du 26 décembre 2026, le couple Jospin Ngongo et Mauwa byaru tiens à vous adresser ses félicitations les plus sincères. Que cette union soit le début d'une vie construite sur l'amour,  le respect,  la confiance et la complicité. ",
+      "updatedAt": 1795959994973
     },
     {
       "id": "f17a6c41-4276-470d-9482-5fff556c5d81",

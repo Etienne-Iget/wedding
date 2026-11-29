@@ -49,6 +49,8 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
   const [note, setNote] = useState('');
   const [people, setPeople] = useState<{ firstName: string; beverageId: string }[]>([{ firstName: '', beverageId: '' }]);
   const [submitted, setSubmitted] = useState(false);
+  const [showGuestDetails, setShowGuestDetails] = useState(false);
+  const [beverageError, setBeverageError] = useState('');
   const [invitationOpened, setInvitationOpened] = useState(false);
   const [qrCodeUrl, setQrCodeUrl] = useState<string | null>(null);
 
@@ -114,6 +116,11 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
 
   const submitRsvp = () => {
     if (!foundInv) return;
+    if (status === 'confirmed' && people.slice(0, attendingCount).some((person) => !person.beverageId)) {
+      setBeverageError('Veuillez choisir une boisson pour chaque personne avant de valider.');
+      setShowGuestDetails(true);
+      return;
+    }
     const now = Date.now();
     const existing = rsvpByInv.get(foundInv);
     const inv = invitations.find((i) => i.id === foundInv);
@@ -128,8 +135,9 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
       updatedAt: now,
     });
 
-    for (const p of people) {
-      const existingGuest = invGuests.find((g) => g.firstName === p.firstName);
+    for (const [index, p] of people.entries()) {
+      const firstName = index === 0 ? (primaryGuestFirstName || p.firstName) : p.firstName;
+      const existingGuest = invGuests.find((g) => g.firstName === firstName);
       if (existingGuest) {
         updateGuest({
           ...existingGuest,
@@ -137,11 +145,11 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
           beverageQuantity: p.beverageId ? 1 : null,
           updatedAt: now,
         });
-      } else if (p.firstName.trim()) {
+      } else if (firstName.trim()) {
         addGuest({
           id: crypto.randomUUID(),
           invitationId: foundInv,
-          firstName: p.firstName.trim(),
+          firstName: firstName.trim(),
           lastName: inv?.familyName ?? '',
           tableId: null,
           seatNumber: null,
@@ -180,6 +188,7 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
         .filter(Boolean)
     : [];
   const envelopeGuestName = linkedGuestNames.join(' & ') || linkedInvitation?.familyName || 'Votre invitation';
+  const primaryGuestFirstName = linkedInvitation?.familyName ?? people[0]?.firstName ?? '';
 
   if (isGuestMode && !invitationOpened) {
     return (
@@ -541,70 +550,125 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
               <div>
                 <label className="block text-[10px] font-semibold uppercase tracking-[0.25em] text-[#ead8cc] mb-3">Serez-vous parmi nous ?</label>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <StatusButton active={status === 'confirmed'} onClick={() => setStatus('confirmed')} icon={<Check size={18} />} label="Présent" />
-                  <StatusButton active={status === 'declined'} onClick={() => setStatus('declined')} icon={<X size={18} />} label="Absent" />
-                  <StatusButton active={status === 'pending'} onClick={() => setStatus('pending')} icon={<Minus size={18} />} label="Indécis" />
+                  <StatusButton
+                    active={status === 'confirmed'}
+                    onClick={() => { setStatus('confirmed'); setShowGuestDetails(true); }}
+                    icon={<Check size={18} />}
+                    label="Présent"
+                  />
+                  <StatusButton active={status === 'declined'} onClick={() => { setStatus('declined'); setShowGuestDetails(false); }} icon={<X size={18} />} label="Absent" />
+                  <StatusButton active={status === 'pending'} onClick={() => { setStatus('pending'); setShowGuestDetails(false); }} icon={<Minus size={18} />} label="Indécis" />
                 </div>
               </div>
 
               {status === 'confirmed' && (
-                <>
-                  <div>
-                    <label className="block text-sm text-ink-300 mb-2">Nombre de personnes présentes</label>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <CountButton
-                        active={attendingCount === 1}
-                        onClick={() => {
-                          setAttendingCount(1);
-                          setPeople((prev) => prev.slice(0, 1).length === 1 ? prev.slice(0, 1) : [{ firstName: '', beverageId: '' }]);
-                        }}
-                        label="1 personne"
-                      />
-                      <CountButton
-                        active={attendingCount === 2}
-                        onClick={() => {
-                          setAttendingCount(2);
-                          setPeople((prev) => {
-                            const arr = prev.slice(0, 2);
-                            while (arr.length < 2) arr.push({ firstName: '', beverageId: '' });
-                            return arr;
-                          });
-                        }}
-                        label="2 personnes"
-                      />
-                    </div>
-                  </div>
+                <button
+                  type="button"
+                  onClick={() => setShowGuestDetails(true)}
+                  className="flex w-full items-center justify-between rounded-xl border border-[#d4bb95]/50 bg-white/[0.08] px-4 py-4 text-left transition-colors hover:bg-white/[0.14]"
+                >
+                  <span>
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#ead8cc]">Détails de votre présence</span>
+                    <span className="mt-1 block text-sm text-white">{attendingCount} personne{attendingCount > 1 ? 's' : ''} — {people.slice(0, attendingCount).filter((person) => person.firstName.trim()).length} nom(s) renseigné(s)</span>
+                  </span>
+                  <span className="text-sm font-medium text-[#f0c79e]">Modifier</span>
+                </button>
+              )}
 
-                  <div>
-                    <label className="block text-sm text-ink-300 mb-2">Choix des boissons</label>
-                    <div className="space-y-3">
-                      {people.slice(0, attendingCount).map((p, idx) => (
-                        <div key={idx} className="space-y-2">
-                          <p className="text-xs text-gold-300 font-medium">Personne {idx + 1}</p>
-                          <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-                            <Wine size={16} className="hidden shrink-0 text-gold-400 sm:block" />
-                            <input
-                              className="flex-1 rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-white text-sm focus:border-gold-400 focus:outline-none"
-                              placeholder="Prénom"
-                              value={p.firstName}
-                              onChange={(e) => setPeople((prev) => prev.map((x, i) => i === idx ? { ...x, firstName: e.target.value } : x))}
-                            />
+              {showGuestDetails && status === 'confirmed' && (
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#1f1510]/70 p-4 backdrop-blur-sm">
+                  <div className="max-h-[calc(100svh-1rem)] w-full max-w-lg overflow-hidden rounded-2xl border border-[#d4bb95]/40 bg-[#f8efe4] p-3 text-[#4b382c] shadow-2xl sm:p-7">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#a66f42]">Votre présence</p>
+                        <h3 className="mt-1 font-display text-2xl text-[#3e2d25] sm:text-3xl">Qui viendra avec vous ?</h3>
+                        <p className="mt-1 hidden text-sm leading-6 text-[#806f64] sm:block">Choisissez le nombre de personnes, indiquez leurs prénoms et sélectionnez leur boisson.</p>
+                      </div>
+                      <button type="button" onClick={() => setShowGuestDetails(false)} className="rounded-full p-2 text-[#806f64] transition-colors hover:bg-[#eadfd0] hover:text-[#3e2d25]" aria-label="Fermer">
+                        <X size={20} />
+                      </button>
+                    </div>
+
+                    <div className="mt-3 sm:mt-6">
+                      <label className="block text-xs font-semibold text-[#503426] sm:text-sm">Nombre de personnes présentes</label>
+                      <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-3 sm:gap-3">
+                        <CountButton
+                          active={attendingCount === 1}
+                          onClick={() => {
+                            setAttendingCount(1);
+                            setPeople((prev) => prev.slice(0, 1).length === 1 ? prev.slice(0, 1) : [{ firstName: '', beverageId: '' }]);
+                          }}
+                          label="1 personne"
+                        />
+                        <CountButton
+                          active={attendingCount === 2}
+                          onClick={() => {
+                            setAttendingCount(2);
+                            setPeople((prev) => {
+                              const arr = prev.slice(0, 2);
+                              while (arr.length < 2) arr.push({ firstName: '', beverageId: '' });
+                              return arr;
+                            });
+                          }}
+                          label="2 personnes"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-6 sm:space-y-4 sm:block">
+                      {people.slice(0, attendingCount).map((person, idx) => (
+                        <div key={idx} className="rounded-xl border border-[#ddcbbb] bg-white/70 p-2 sm:mb-4 sm:p-4">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a66f42] sm:text-xs sm:tracking-[0.18em]">Personne {idx + 1}</p>
+                          <label className="mt-2 block text-[11px] font-medium leading-tight text-[#503426] sm:mt-3 sm:text-sm">{idx === 0 ? "Nom de l'invité" : 'Nom de la deuxième personne'}</label>
+                          <input
+                            readOnly={idx === 0}
+                            className={`mt-1 min-h-10 w-full rounded-lg border px-2 py-2 text-xs outline-none transition-colors sm:px-3 sm:text-sm ${idx === 0 ? 'cursor-not-allowed border-[#d8c3a2] bg-[#eee4d7] text-[#806f64]' : 'border-[#d8c3a2] bg-white text-[#3e2d25] focus:border-[#a66f42] focus:ring-2 focus:ring-[#a66f42]/20'}`}
+                            placeholder={idx === 0 ? 'Nom de l’invité' : 'Nom de la deuxième personne'}
+                            value={idx === 0 ? primaryGuestFirstName : person.firstName}
+                            onChange={(e) => {
+                              if (idx > 0) setPeople((prev) => prev.map((item, i) => i === idx ? { ...item, firstName: e.target.value } : item));
+                            }}
+                          />
+                          <label className="mt-2 block text-[11px] font-medium text-[#503426] sm:mt-3 sm:text-sm">Boisson</label>
+                          <div className="relative mt-1">
+                            <Wine size={14} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[#a66f42] sm:left-3 sm:h-4 sm:w-4" />
                             <select
-                              className="min-h-11 w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white focus:border-gold-400 focus:outline-none sm:w-32"
-                              value={p.beverageId}
-                              onChange={(e) => setPeople((prev) => prev.map((x, i) => i === idx ? { ...x, beverageId: e.target.value } : x))}
+                              className="min-h-10 w-full rounded-lg border border-[#d8c3a2] bg-white py-2 pl-7 pr-1 text-xs text-[#3e2d25] outline-none transition-colors focus:border-[#a66f42] focus:ring-2 focus:ring-[#a66f42]/20 sm:pl-10 sm:pr-3 sm:text-sm"
+                              value={person.beverageId}
+                              onChange={(e) => {
+                                setPeople((prev) => prev.map((item, i) => i === idx ? { ...item, beverageId: e.target.value } : item));
+                                if (e.target.value) setBeverageError('');
+                              }}
                             >
-                              <option value="" className="bg-ink-800">Boisson</option>
-                              {beverages.map((b) => (
-                                <option key={b.id} value={b.id} className="bg-ink-800">{b.name}</option>
-                              ))}
+                              <option value="">Choisir une boisson</option>
+                              {beverages.map((beverage) => <option key={beverage.id} value={beverage.id}>{beverage.name}</option>)}
                             </select>
                           </div>
                         </div>
                       ))}
                     </div>
+
+                    {beverageError && (
+                      <p className="mt-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 sm:mt-4 sm:text-sm" role="alert">
+                        {beverageError}
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (people.slice(0, attendingCount).some((person) => !person.beverageId)) {
+                          setBeverageError('Veuillez choisir une boisson pour chaque personne avant de valider.');
+                          return;
+                        }
+                        setBeverageError('');
+                        setShowGuestDetails(false);
+                      }}
+                      className="mt-3 min-h-10 w-full rounded-lg bg-[#a66f42] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#8f5938] sm:mt-6 sm:min-h-12 sm:py-3"
+                    >
+                      Valider les informations
+                    </button>
                   </div>
-                </>
+                </div>
               )}
 
               <div>
@@ -735,11 +799,12 @@ function CountButton({ active, onClick, label }: { active: boolean; onClick: () 
   return (
     <button
       onClick={onClick}
-      className={`min-h-12 rounded-lg border px-4 py-3 text-sm font-medium transition-all ${
+      className={`min-h-10 rounded-lg border px-3 py-2 text-sm font-medium transition-all ${
         active
-          ? 'bg-[#6d4d3e] text-[#fff7ed] border-[#c4977d] shadow-[0_6px_16px_rgba(60,35,25,0.2)]'
-          : 'bg-transparent text-[#f0ddd0] border-[#d4bb95]/50 hover:bg-[#fffaf1]/[0.1]'
+          ? 'border-[#8f4c35] bg-[#8f4c35] text-white shadow-[0_6px_16px_rgba(60,35,25,0.2)]'
+          : 'border-[#c4a88f] bg-[#fffaf1] text-[#503426] hover:bg-[#eadfd0]'
       }`}
+      aria-pressed={active}
     >
       {label}
     </button>
