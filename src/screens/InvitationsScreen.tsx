@@ -191,6 +191,11 @@ export function InvitationsScreen() {
     setSendQrUrl(url);
   };
 
+  const markAsSent = (inv: Invitation) => {
+    const now = Date.now();
+    updateInvitation({ ...inv, lastSentAt: now, updatedAt: now });
+  };
+
   const sendWhatsApp = (inv: Invitation) => {
     const msg = invitationMessage(inv);
     let phone = inv.contactPhone?.replace(/[^0-9]/g, '') ?? '';
@@ -200,6 +205,7 @@ export function InvitationsScreen() {
     const url = phone
       ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
       : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    markAsSent(inv);
     window.open(url, '_blank');
   };
 
@@ -209,6 +215,7 @@ export function InvitationsScreen() {
       ? `Invitation au mariage de ${settings.brideName} & ${settings.groomName}`
       : 'Invitation de mariage';
     const mailto = `mailto:${inv.email ?? ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+    markAsSent(inv);
     window.location.href = mailto;
   };
 
@@ -290,7 +297,7 @@ export function InvitationsScreen() {
                     <button onClick={() => setDeleteId(inv.id)} className="btn-icon hover:text-red-500" title="Supprimer"><Trash2 size={16} /></button>
                   </div>
                 </div>
-                <div className="mt-3 flex items-center gap-3 text-sm text-ink-500">
+                <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-ink-500">
                   <span className="flex items-center gap-1"><UsersIcon size={14} /> {count}/{inv.maxPeople}</span>
                   <span className={
                     rsvp?.status === 'confirmed' ? 'badge-green' :
@@ -298,7 +305,15 @@ export function InvitationsScreen() {
                   }>
                     {rsvp?.status === 'confirmed' ? 'Présent' : rsvp?.status === 'declined' ? 'Absent' : 'En attente'}
                   </span>
+                  <span className={inv.lastSentAt ? 'badge-green' : 'badge-gray'}>
+                    {inv.lastSentAt ? 'Envoyée' : 'Non envoyée'}
+                  </span>
                 </div>
+                {inv.lastSentAt && (
+                  <p className="mt-2 text-xs text-ink-400">
+                    Dernier envoi : {new Date(inv.lastSentAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                  </p>
+                )}
                 {inv.contactPhone && <p className="mt-2 text-xs text-ink-400">{inv.contactPhone}</p>}
               </div>
             );

@@ -60,6 +60,7 @@ export const invitationSchema = z.object({
   email: z.string().optional().nullable(),
   notes: z.string().optional().nullable(),
   checkedInAt: z.number().optional().nullable(),
+  lastSentAt: z.number().optional().nullable(),
   createdAt: z.number(),
   updatedAt: z.number(),
 });

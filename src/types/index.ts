@@ -45,6 +45,7 @@ export interface Invitation {
   email?: string;
   notes?: string;
   checkedInAt?: number | null;
+  lastSentAt?: number | null;
   createdAt: number;
   updatedAt: number;
 }
