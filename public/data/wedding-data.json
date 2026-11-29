@@ -1,11 +1,11 @@
 {
   "version": 1,
   "weddingId": "etienne-hannah-2026",
-  "exportedAt": "2026-11-28T13:00:04.404Z",
+  "exportedAt": "2026-11-29T12:00:59.073Z",
   "settings": {
     "id": "current",
-    "weddingId": "etienne-hannah-2026",
     "applicationName": "Wedding Guest Manager",
+    "weddingId": "etienne-hannah-2026",
     "brideName": "Hannah",
     "groomName": "Étienne",
     "weddingDate": "2026-12-26",
@@ -13,10 +13,15 @@
     "venueAddress": "Bujumbura",
     "maxGuests": 100,
     "contactEmail": "etienneiget5@gmail.com",
+    "airtelMoneyNumber": "0 998 098 340",
+    "lumicashNumber": "67 57 30 88",
     "currency": "USD",
     "primaryColor": "#b8860b",
-    "logoSrc": "/images/img-1795869931470-8u6dqn.jpg",
+    "logoSrc": "/images/img-1795953437069-l0i51y.jpg",
     "heroPhotoSrc": "/images/img-1790183714780-7kdob7.png",
+    "welcomeMessage": "Nous sommes ravis de vous compter parmi nos invités. Merci de confirmer votre présence !",
+    "invitationMessageTemplate": "M./Mme. {familyName},\n\nLa famille Igugu Kuderha Denis et Madiya Mukendji Clémentine a le réel plaisir de vous inviter à honorer de votre présence les cérémonies de mariage de leur fils, Etienne Igugu, qui s’unira pour la vie à sa bien-aimée, Hannah Kadwidwi, fille de Bahizire Kadwidwi Dieudonné et de Tankwinja Yvonne, {date}.\n\nVotre invitation : {invitationNumber}\nNombre de personnes autorisées : {maxPeople}\n\nPAS D’ENFANT\n\nCliquez sur ce lien pour consulter votre invitation, découvrir le programme et confirmer votre présence :\n\n{link}\n\nVotre présence à leurs côtés sera pour eux une grande joie et un précieux témoignage de votre affection.",
+    "receptionTime": "18:00",
     "events": {
       "dot": {
         "date": "2026-12-23",
@@ -37,7 +42,7 @@
         "venueAddress": "Bujumbura"
       }
     },
-    "updatedAt": 1795870223822
+    "updatedAt": 1795953658771
   },
   "invitations": [
     {

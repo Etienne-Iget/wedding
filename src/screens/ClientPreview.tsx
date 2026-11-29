@@ -309,16 +309,16 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f4ede2] text-[#4b382c]">
-      <nav className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-[#d8c3a2]/20 bg-[#f5eee4] px-5 text-[#503426] sm:px-10">
-        <span className="font-display text-lg font-semibold">{monogram.slice(0, 1)}<span className="text-[#a66f42]">&amp;</span>{monogram.slice(2)}</span>
-        <div className="hidden items-center gap-8 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#765c45] sm:flex">
-          <a href="#programme" className="transition-colors hover:text-[#a66f42]">Programme</a>
-          <a href="#rsvp" className="transition-colors hover:text-[#a66f42]">Répondre</a>
-          {settings.airtelMoneyNumber && (
-            <a href="#airtel-money" className="font-bold text-[#b42318] transition-colors hover:text-[#8f1d14]">Airtel Money</a>
+      <nav className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-[#d8c3a2]/20 bg-[#f5eee4] px-3 text-[#503426] sm:justify-between sm:px-10">
+        <span className="shrink-0 font-display text-lg font-semibold">{monogram.slice(0, 1)}<span className="text-[#a66f42]">&amp;</span>{monogram.slice(2)}</span>
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-3 overflow-x-auto whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.12em] text-[#765c45] sm:gap-8 sm:text-[9px] sm:tracking-[0.22em]">
+          <a href="#programme" className="shrink-0 transition-colors hover:text-[#a66f42]">Programme</a>
+          <a href="#rsvp" className="shrink-0 transition-colors hover:text-[#a66f42]">Répondre</a>
+          {(settings.airtelMoneyNumber || settings.lumicashNumber) && (
+            <a href="#airtel-money" className="shrink-0 font-bold text-[#b42318] transition-colors hover:text-[#8f1d14]">Airtel Money</a>
           )}
         </div>
-        {settings.weddingDate && <span className="text-[9px] font-semibold tracking-[0.12em] text-[#765c45]">{formatDate(settings.weddingDate)}</span>}
+        {settings.weddingDate && <span className="hidden shrink-0 text-[9px] font-semibold tracking-[0.12em] text-[#765c45] sm:block">{formatDate(settings.weddingDate)}</span>}
       </nav>
       {/* Close button — only for admin preview, not for guests */}
       {!isGuestMode && (
@@ -648,12 +648,25 @@ export function ClientPreview({ onClose, inviteToken }: { onClose: () => void; i
         </div>
       </div>
 
-      {settings.airtelMoneyNumber && (
+      {(settings.airtelMoneyNumber || settings.lumicashNumber) && (
         <section id="airtel-money" className="border-t border-[#a77d62] bg-[#8b6650] px-6 py-10 text-center text-[#fff7ed]">
           <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#f0d8c4]">Soutenir les mariés</p>
-          <h3 className="mt-2 font-display text-3xl">Airtel Money</h3>
+          <h3 className="mt-2 font-display text-3xl">Airtel Money &amp; Lumicash</h3>
           <p className="mt-2 text-sm text-[#f8e9dc]">Vous pouvez envoyer votre contribution au</p>
-          <p className="mt-3 font-mono text-xl font-semibold tracking-wider">{settings.airtelMoneyNumber}</p>
+          <div className="mx-auto mt-5 grid max-w-md gap-3 sm:grid-cols-2">
+            {settings.airtelMoneyNumber && (
+              <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f0d8c4]">Airtel Money</p>
+                <p className="mt-2 font-mono text-lg font-semibold tracking-wider">{settings.airtelMoneyNumber}</p>
+              </div>
+            )}
+            {settings.lumicashNumber && (
+              <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f0d8c4]">Lumicash</p>
+                <p className="mt-2 font-mono text-lg font-semibold tracking-wider">{settings.lumicashNumber}</p>
+              </div>
+            )}
+          </div>
         </section>
       )}
 

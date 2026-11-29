@@ -16,6 +16,7 @@ interface FormValues {
   maxGuests: number;
   contactEmail: string;
   airtelMoneyNumber: string;
+  lumicashNumber: string;
   currency: string;
   weddingId: string;
   primaryColor: string;
@@ -63,6 +64,7 @@ export function SettingsScreen() {
         maxGuests: settings.maxGuests,
         contactEmail: settings.contactEmail,
         airtelMoneyNumber: settings.airtelMoneyNumber ?? '',
+        lumicashNumber: settings.lumicashNumber ?? '',
         currency: settings.currency,
         weddingId: settings.weddingId,
         primaryColor: settings.primaryColor,
@@ -150,6 +152,7 @@ export function SettingsScreen() {
       maxGuests: values.maxGuests,
       contactEmail: values.contactEmail,
       airtelMoneyNumber: values.airtelMoneyNumber,
+      lumicashNumber: values.lumicashNumber,
       currency: values.currency,
       primaryColor: values.primaryColor,
       logoSrc: logoSrc || null,
@@ -363,8 +366,11 @@ export function SettingsScreen() {
             <Field label="Email de contact">
               <input type="email" className="input" {...register('contactEmail')} />
             </Field>
-            <Field label="Numéro Airtel Money" help="Affiché sous la confirmation de présence">
+            <Field label="Numéro Airtel Money" help="Affiché dans la section de soutien">
               <input type="tel" className="input" placeholder="Ex : 097 000 00 00" {...register('airtelMoneyNumber')} />
+            </Field>
+            <Field label="Numéro Lumicash" help="Affiché dans la section de soutien">
+              <input type="tel" className="input" placeholder="Ex : 079 000 00 00" {...register('lumicashNumber')} />
             </Field>
             <Field label="Devise">
               <select className="input" {...register('currency')}>

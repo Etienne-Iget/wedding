@@ -19,6 +19,7 @@ export interface WeddingSettings {
   maxGuests: number;
   contactEmail: string;
   airtelMoneyNumber?: string;
+  lumicashNumber?: string;
   currency: string;
   primaryColor: string;
   logoSrc: string | null;

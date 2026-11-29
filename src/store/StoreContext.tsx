@@ -108,6 +108,7 @@ function defaultSettings(): WeddingSettings {
     maxGuests: 100,
     contactEmail: '',
     airtelMoneyNumber: '',
+    lumicashNumber: '',
     currency: 'EUR',
     primaryColor: '#b8860b',
     logoSrc: null,
