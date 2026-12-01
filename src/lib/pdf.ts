@@ -106,54 +106,109 @@ export async function generateQrInvitationsPdf(data: PdfData): Promise<void> {
 }
 
 export async function generateSeatingPdf(data: PdfData): Promise<void> {
-  const { tables, guests, invitations, settings } = data;
+  const { tables, guests, settings, beverages } = data;
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth();
-  const margin = 15;
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(16);
-  doc.setTextColor(26, 26, 26);
-  doc.text('Plan de tables', margin, 20);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(10);
-  doc.setTextColor(110, 110, 110);
-  if (settings) {
-    doc.text(`${settings.brideName} & ${settings.groomName} — ${formatDate(settings.weddingDate)}`, margin, 26);
-  }
-
-  let y = 36;
-  const invById = new Map(invitations.map((i) => [i.id, i]));
+  const margin = 12;
+  const gutter = 6;
+  const cardW = (pageW - margin * 2 - gutter) / 2;
+  const cardH = 76;
+  const beverageById = new Map(beverages.map((beverage) => [beverage.id, beverage]));
   const sorted = [...tables].sort((a, b) => a.name.localeCompare(b.name));
 
-  for (const t of sorted) {
-    if (y > 270) { doc.addPage(); y = 20; }
-    const tableGuests = guests
-      .filter((g) => g.tableId === t.id)
-      .sort((a, b) => (a.seatNumber ?? 999) - (b.seatNumber ?? 999));
-
-    doc.setFillColor(245, 241, 232);
-    doc.rect(margin, y, pageW - margin * 2, 8, 'F');
+  const drawPageHeader = () => {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
+    doc.setFontSize(16);
     doc.setTextColor(26, 26, 26);
-    doc.text(`${t.name}  (${tableGuests.length}/${t.capacity})`, margin + 2, y + 5.5);
-    y += 12;
-
+    doc.text('Tables & Places', margin, 18);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
-    doc.setTextColor(60, 60, 60);
-    for (const g of tableGuests) {
-      if (y > 285) { doc.addPage(); y = 20; }
-      const inv = invById.get(g.invitationId);
-      const seat = g.seatNumber ? `Place ${g.seatNumber}` : '—';
-      doc.text(`  ${seat}  —  ${g.firstName} ${g.lastName}${inv ? `  (${inv.familyName})` : ''}${g.isChild ? '  (enfant)' : ''}`, margin + 2, y);
-      y += 4.5;
+    doc.setTextColor(110, 110, 110);
+    if (settings) {
+      doc.text(`${settings.brideName} & ${settings.groomName} — ${formatDate(settings.weddingDate)}`, margin, 25);
     }
-    y += 6;
+  };
+
+  const drawTableCard = (table: TableEntity, x: number, y: number) => {
+    const tableGuests = guests
+      .filter((guest) => guest.tableId === table.id)
+      .sort((a, b) => (a.seatNumber ?? 999) - (b.seatNumber ?? 999));
+    const available = Math.max(0, table.capacity - tableGuests.length);
+    const percent = table.capacity > 0 ? Math.min(100, (tableGuests.length / table.capacity) * 100) : 0;
+
+    doc.setFillColor(255, 255, 255);
+    doc.setDrawColor(231, 226, 216);
+    doc.setLineWidth(0.35);
+    doc.roundedRect(x, y, cardW, cardH, 3, 3, 'FD');
+
+    doc.setFillColor(248, 241, 221);
+    doc.roundedRect(x + 4, y + 4, 13, 13, 2, 2, 'F');
+    doc.setDrawColor(181, 128, 0);
+    doc.setLineWidth(0.6);
+    if (table.shape === 'round') doc.circle(x + 10.5, y + 10.5, 3.5, 'S');
+    else if (table.shape === 'square') doc.rect(x + 7, y + 7, 7, 7, 'S');
+    else doc.roundedRect(x + 7, y + 8, 7, 5, 1, 1, 'S');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.5);
+    doc.setTextColor(26, 26, 26);
+    doc.text(table.name, x + 21, y + 9);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(125, 116, 103);
+    doc.text(`${tableGuests.length}/${table.capacity} occupées`, x + 4, y + 23);
+    doc.setTextColor(tableGuests.length >= table.capacity ? 190 : 75, tableGuests.length >= table.capacity ? 70 : 120, tableGuests.length >= table.capacity ? 70 : 95);
+    doc.text(`${available} libres`, x + cardW - 4, y + 23, { align: 'right' });
+
+    doc.setFillColor(235, 233, 229);
+    doc.roundedRect(x + 4, y + 26, cardW - 8, 2.2, 1, 1, 'F');
+    if (percent > 0) {
+      doc.setFillColor(percent >= 100 ? 240 : 91, percent >= 100 ? 100 : 137, percent >= 100 ? 100 : 108);
+      doc.roundedRect(x + 4, y + 26, (cardW - 8) * percent / 100, 2.2, 1, 1, 'F');
+    }
+
+    doc.setDrawColor(231, 226, 216);
+    doc.line(x + 4, y + 33, x + cardW - 4, y + 33);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(6.8);
+    doc.setTextColor(86, 78, 68);
+    let guestY = y + 40;
+    for (const guest of tableGuests) {
+      const beverage = guest.beverageId ? beverageById.get(guest.beverageId)?.name : undefined;
+      const guestName = `${guest.firstName} ${guest.lastName}`.trim();
+      const line = `${guestName || 'Invité'} · P${guest.seatNumber ?? '—'} · ${beverage ?? 'Boisson non choisie'}`;
+      const lines = doc.splitTextToSize(line, cardW - 8).slice(0, 2);
+      doc.text(lines, x + 4, guestY);
+      guestY += lines.length > 1 ? 6.3 : 4.8;
+      if (guestY > y + cardH - 3) break;
+    }
+
+    if (tableGuests.length === 0) {
+      doc.setFontSize(7.5);
+      doc.setTextColor(145, 137, 126);
+      doc.text('Aucun invité attribué', x + 4, y + 42);
+    }
+  };
+
+  if (sorted.length === 0) {
+    drawPageHeader();
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(110, 110, 110);
+    doc.text('Aucune table créée.', margin, 42);
+  } else {
+    for (let index = 0; index < sorted.length; index += 1) {
+      if (index % 6 === 0) {
+        if (index > 0) doc.addPage();
+        drawPageHeader();
+      }
+      const column = index % 2;
+      const row = Math.floor((index % 6) / 2);
+      drawTableCard(sorted[index], margin + column * (cardW + gutter), 34 + row * (cardH + gutter));
+    }
   }
 
-  doc.save('plan-tables.pdf');
+  doc.save('plan-tables-places-boissons.pdf');
 }
 
 export async function generateBeveragePdf(data: PdfData): Promise<void> {

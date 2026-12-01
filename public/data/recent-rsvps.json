@@ -1,6 +1,61 @@
 {
-  "exportedAt": "2026-11-29T14:23:15.804Z",
+  "exportedAt": "2026-12-01T02:55:23.182Z",
   "rsvps": [
+    {
+      "id": "cc540026-944f-49a2-924a-619e99cda973",
+      "invitationId": "cc540026-944f-49a2-924a-619e99cda973",
+      "invitationNumber": "INV-030",
+      "familyName": "Inamahoro Flower",
+      "status": "confirmed",
+      "attendingCount": 2,
+      "note": "Mon cher ami, aujourd'hui une nouvelle et belle page de ta vie s'ouvre. Je te souhaite un mariage rempli d'amour, de joie, de respect et de complicité. Que Dieu bénisse votre union, guide vos pas et vous donne la force de traverser ensemble toutes les saisons de la vie. Que votre amour grandisse chaque jour et que votre foyer soit rempli de paix et de bonheur. Félicitations, mon cher ! ❤️💍🥹",
+      "submittedAt": 1796070426852,
+      "updatedAt": 1796070426852
+    },
+    {
+      "id": "41da556b-7f37-4a6b-b1f8-d71257269e99",
+      "invitationId": "41da556b-7f37-4a6b-b1f8-d71257269e99",
+      "invitationNumber": "INV-006",
+      "familyName": "Ada Victoire Joyce",
+      "status": "confirmed",
+      "attendingCount": 2,
+      "note": "Chers Étienne et Hannah,\nVotre grand jour approche et je tiens à vous adresser mes chaleureuses félicitations. Que ce mois de décembre 2026 marque le début d'une merveilleuse aventure à deux, remplie d'amour, de joie, de complicité et de beaux moments partagés.\nQue Dieu bénisse votre union et fasse de votre foyer un lieu de paix, de bonheur et d'amour sans fin.\nTous mes vœux de bonheur à vous deux.\n\nNous vous aimons. \n\nDr Morkit et Adarkit ",
+      "submittedAt": 1796064584702,
+      "updatedAt": 1796064584702
+    },
+    {
+      "id": "f17a6c41-4276-470d-9482-5fff556c5d81",
+      "invitationId": "f17a6c41-4276-470d-9482-5fff556c5d81",
+      "invitationNumber": "INV-040",
+      "familyName": "Rizo Safari",
+      "status": "confirmed",
+      "attendingCount": 2,
+      "note": null,
+      "submittedAt": 1796059950028,
+      "updatedAt": 1796059950028
+    },
+    {
+      "id": "827c6a09-44d9-49c4-ba26-24262694f8da",
+      "invitationId": "827c6a09-44d9-49c4-ba26-24262694f8da",
+      "invitationNumber": "INV-002",
+      "familyName": "Igugu Christian",
+      "status": "confirmed",
+      "attendingCount": 2,
+      "note": null,
+      "submittedAt": 1795965996558,
+      "updatedAt": 1795965996558
+    },
+    {
+      "id": "eb786eac-20e0-41ba-9424-220a9799fd8b",
+      "invitationId": "eb786eac-20e0-41ba-9424-220a9799fd8b",
+      "invitationNumber": "INV-039",
+      "familyName": "Jospin Ngongo & Mauwa Biaru",
+      "status": "confirmed",
+      "attendingCount": 2,
+      "note": "A l'approche de votre mariage du 26 décembre 2026, le couple Jospin Ngongo et Mauwa byaru tiens à vous adresser ses félicitations les plus sincères. Que cette union soit le début d'une vie construite sur l'amour,  le respect,  la confiance et la complicité. ",
+      "submittedAt": 1795959084140,
+      "updatedAt": 1795964860978
+    },
     {
       "id": "155f8909-9458-47b8-af88-2ec5337fb1ee",
       "invitationId": "155f8909-9458-47b8-af88-2ec5337fb1ee",

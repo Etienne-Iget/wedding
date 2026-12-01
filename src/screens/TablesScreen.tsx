@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import {
   Table2,
   Plus,
+  FileDown,
   Pencil,
   Trash2,
   Users as UsersIcon,
@@ -15,10 +16,11 @@ import { Modal } from '@/components/ui/Modal';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useToast } from '@/components/ui/Toast';
-import { useTables, useGuests } from '@/hooks/useLiveData';
+import { useSettings, useInvitations, useTables, useGuests, useRsvps, useBeverages } from '@/hooks/useLiveData';
 import { useStore } from '@/store/StoreContext';
 import { uuid } from '@/lib/id';
 import { tableOccupancy } from '@/lib/stats';
+import { generateSeatingPdf } from '@/lib/pdf';
 import type { TableEntity } from '@/types';
 
 interface FormValues {
@@ -30,8 +32,12 @@ interface FormValues {
 const shapeIcon = { round: Circle, square: Square, rect: RectangleHorizontal };
 
 export function TablesScreen() {
+  const settings = useSettings();
+  const invitations = useInvitations();
   const tables = useTables();
   const guests = useGuests();
+  const rsvps = useRsvps();
+  const beverages = useBeverages();
   const { show } = useToast();
   const { addTable, updateTable, deleteTable } = useStore();
 
@@ -94,13 +100,29 @@ export function TablesScreen() {
     show('success', 'Table supprimée. Les invités ont été déplacés.');
   };
 
+  const exportPdf = async () => {
+    try {
+      await generateSeatingPdf({ settings, invitations, guests, rsvps, tables, beverages });
+      show('success', 'Le PDF des tables, places et boissons a été téléchargé.');
+    } catch {
+      show('error', 'Le PDF n’a pas pu être généré.');
+    }
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Tables & Places"
         subtitle={`${tables.length} table(s) — ${tables.reduce((s, t) => s + t.capacity, 0)} places au total`}
         icon={<Table2 size={22} />}
-        actions={<button onClick={openCreate} className="btn-primary"><Plus size={18} /> Nouvelle table</button>}
+        actions={
+          <>
+            <button onClick={exportPdf} className="btn-secondary" disabled={tables.length === 0}>
+              <FileDown size={18} /> Exporter le PDF
+            </button>
+            <button onClick={openCreate} className="btn-primary"><Plus size={18} /> Nouvelle table</button>
+          </>
+        }
       />
 
       {tables.length === 0 ? (

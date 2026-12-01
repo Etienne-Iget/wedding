@@ -1,7 +1,7 @@
 {
   "version": 1,
   "weddingId": "etienne-hannah-2026",
-  "exportedAt": "2026-11-29T14:23:15.790Z",
+  "exportedAt": "2026-12-01T02:55:23.169Z",
   "settings": {
     "id": "current",
     "weddingId": "etienne-hannah-2026",
@@ -75,8 +75,9 @@
       "qrToken": "fa1f61b9afadfdcb3b5ba8bc12b806e1",
       "contactPhone": "+25767056776",
       "email": "etienneiget@gmail.com",
+      "lastSentAt": 1795963935277,
       "createdAt": 1791288859852,
-      "updatedAt": 1791288859852
+      "updatedAt": 1795963935277
     },
     {
       "id": "155f8909-9458-47b8-af88-2ec5337fb1ee",
@@ -470,6 +471,17 @@
       "contactPhone": "+243997235747",
       "createdAt": 1795955577842,
       "updatedAt": 1795955577842
+    },
+    {
+      "id": "52d92795-ec93-46c0-9c5e-c71d97e8c376",
+      "invitationNumber": "INV-041",
+      "familyName": "Jeanky Muyaga",
+      "maxPeople": 2,
+      "qrToken": "84dbbb722d5ed4b03cc6cb0c3025bebe",
+      "contactPhone": "+243992112012",
+      "lastSentAt": 1795966822135,
+      "createdAt": 1795966811368,
+      "updatedAt": 1795966822135
     }
   ],
   "guests": [
@@ -576,6 +588,136 @@
       "isChild": false,
       "createdAt": 1794722152669,
       "updatedAt": 1794722345016
+    },
+    {
+      "id": "f7f8678e-78a8-47ec-a6bf-638a5221ed18",
+      "invitationId": "eb786eac-20e0-41ba-9424-220a9799fd8b",
+      "firstName": "Jospin ",
+      "lastName": "Ngongo ",
+      "tableId": "b2934ebb-64ad-4e1b-8232-dd62d83f627a",
+      "seatNumber": 2,
+      "beverageId": "345f4360-a871-4364-9636-cbd5c4ffd66c",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1795964860978,
+      "updatedAt": 1795965713798
+    },
+    {
+      "id": "c6c40b56-5b93-49d7-b8ad-1a2213f593bd",
+      "invitationId": "eb786eac-20e0-41ba-9424-220a9799fd8b",
+      "firstName": "Mauwa",
+      "lastName": "Byaru",
+      "tableId": "b2934ebb-64ad-4e1b-8232-dd62d83f627a",
+      "seatNumber": 1,
+      "beverageId": "8bd05cad-e644-46ef-a50f-1ca825831d22",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1795964860978,
+      "updatedAt": 1795965682725
+    },
+    {
+      "id": "66496248-c66e-4832-9dbf-886aed561c2f",
+      "invitationId": "827c6a09-44d9-49c4-ba26-24262694f8da",
+      "firstName": "Christian",
+      "lastName": "Igugu",
+      "tableId": "107a4b5e-6743-457c-bb03-719dcf1b060f",
+      "seatNumber": 3,
+      "beverageId": "a0661a1c-5253-4732-af75-e7e5ce7c04b5",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1795965996558,
+      "updatedAt": 1795966055149
+    },
+    {
+      "id": "9c15c4cc-8815-405f-b370-112a82fc10cc",
+      "invitationId": "827c6a09-44d9-49c4-ba26-24262694f8da",
+      "firstName": "Jonathan",
+      "lastName": "Bulenga",
+      "tableId": "107a4b5e-6743-457c-bb03-719dcf1b060f",
+      "seatNumber": 4,
+      "beverageId": "345f4360-a871-4364-9636-cbd5c4ffd66c",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1795965996558,
+      "updatedAt": 1795966093281
+    },
+    {
+      "id": "b32b7422-aafc-4c1a-8f9e-5a3d4da1c172",
+      "invitationId": "f17a6c41-4276-470d-9482-5fff556c5d81",
+      "firstName": "Rizo ",
+      "lastName": "Safari",
+      "tableId": "b2934ebb-64ad-4e1b-8232-dd62d83f627a",
+      "seatNumber": 4,
+      "beverageId": "345f4360-a871-4364-9636-cbd5c4ffd66c",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1796059950028,
+      "updatedAt": 1796091886517
+    },
+    {
+      "id": "ba83dd15-8350-4207-a38d-46fbcbd47bd6",
+      "invitationId": "f17a6c41-4276-470d-9482-5fff556c5d81",
+      "firstName": "Adonys",
+      "lastName": "Mukenge",
+      "tableId": "b2934ebb-64ad-4e1b-8232-dd62d83f627a",
+      "seatNumber": 3,
+      "beverageId": "345f4360-a871-4364-9636-cbd5c4ffd66c",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1796059950028,
+      "updatedAt": 1796091851463
+    },
+    {
+      "id": "547bddf5-1981-4257-9b3d-01d1db02f18a",
+      "invitationId": "41da556b-7f37-4a6b-b1f8-d71257269e99",
+      "firstName": "Ada Victoire Joyce",
+      "lastName": "Ada ",
+      "tableId": "5e066ff1-8b88-441c-bdf6-03b08ec56ba9",
+      "seatNumber": 1,
+      "beverageId": "1ad1d4f5-e1e8-4d60-9068-04073b03d649",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1796064584702,
+      "updatedAt": 1796091693803
+    },
+    {
+      "id": "463e4bcd-75ec-49c7-a793-8a8b746d0e3d",
+      "invitationId": "41da556b-7f37-4a6b-b1f8-d71257269e99",
+      "firstName": "Dr Morkit ",
+      "lastName": "MMONGA KITULO",
+      "tableId": "5e066ff1-8b88-441c-bdf6-03b08ec56ba9",
+      "seatNumber": 2,
+      "beverageId": "8bd05cad-e644-46ef-a50f-1ca825831d22",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1796064584702,
+      "updatedAt": 1796093123019
+    },
+    {
+      "id": "464c2499-f935-4620-8ded-8a561cd41df1",
+      "invitationId": "cc540026-944f-49a2-924a-619e99cda973",
+      "firstName": "Flower",
+      "lastName": "Inamahoro",
+      "tableId": "0693deb3-e6e6-4929-b66a-f450879003df",
+      "seatNumber": 1,
+      "beverageId": "0d68bb9a-a064-4144-91f0-e740432bd55d",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1796070426852,
+      "updatedAt": 1796091773788
+    },
+    {
+      "id": "1de8ae28-7180-4899-a22c-d2806b0868ea",
+      "invitationId": "cc540026-944f-49a2-924a-619e99cda973",
+      "firstName": "Tonny",
+      "lastName": "ntwari",
+      "tableId": "0693deb3-e6e6-4929-b66a-f450879003df",
+      "seatNumber": 2,
+      "beverageId": "345f4360-a871-4364-9636-cbd5c4ffd66c",
+      "beverageQuantity": 1,
+      "isChild": false,
+      "createdAt": 1796070426852,
+      "updatedAt": 1796091797594
     }
   ],
   "rsvps": [
@@ -591,11 +733,12 @@
     {
       "id": "827c6a09-44d9-49c4-ba26-24262694f8da",
       "invitationId": "827c6a09-44d9-49c4-ba26-24262694f8da",
-      "status": "pending",
-      "attendingCount": 0,
-      "submittedAt": null,
+      "status": "confirmed",
+      "attendingCount": 2,
+      "submittedAt": 1795965996558,
       "note": null,
-      "updatedAt": 1790174337976
+      "isNew": false,
+      "updatedAt": 1795965996558
     },
     {
       "id": "78d37e19-4bf6-4461-ba12-541dcd493b94",
@@ -627,11 +770,12 @@
     {
       "id": "41da556b-7f37-4a6b-b1f8-d71257269e99",
       "invitationId": "41da556b-7f37-4a6b-b1f8-d71257269e99",
-      "status": "pending",
-      "attendingCount": 0,
-      "submittedAt": null,
-      "note": null,
-      "updatedAt": 1791345802239
+      "status": "confirmed",
+      "attendingCount": 2,
+      "submittedAt": 1796064584702,
+      "note": "Chers Étienne et Hannah,\nVotre grand jour approche et je tiens à vous adresser mes chaleureuses félicitations. Que ce mois de décembre 2026 marque le début d'une merveilleuse aventure à deux, remplie d'amour, de joie, de complicité et de beaux moments partagés.\nQue Dieu bénisse votre union et fasse de votre foyer un lieu de paix, de bonheur et d'amour sans fin.\nTous mes vœux de bonheur à vous deux.\n\nNous vous aimons. \n\nDr Morkit et Adarkit ",
+      "isNew": false,
+      "updatedAt": 1796064584702
     },
     {
       "id": "54df19a2-8486-413f-94e5-199650b0c3df",
@@ -843,11 +987,12 @@
     {
       "id": "cc540026-944f-49a2-924a-619e99cda973",
       "invitationId": "cc540026-944f-49a2-924a-619e99cda973",
-      "status": "pending",
-      "attendingCount": 0,
-      "submittedAt": null,
-      "note": null,
-      "updatedAt": 1794284031405
+      "status": "confirmed",
+      "attendingCount": 2,
+      "submittedAt": 1796070426852,
+      "note": "Mon cher ami, aujourd'hui une nouvelle et belle page de ta vie s'ouvre. Je te souhaite un mariage rempli d'amour, de joie, de respect et de complicité. Que Dieu bénisse votre union, guide vos pas et vous donne la force de traverser ensemble toutes les saisons de la vie. Que votre amour grandisse chaque jour et que votre foyer soit rempli de paix et de bonheur. Félicitations, mon cher ! ❤️💍🥹",
+      "isNew": false,
+      "updatedAt": 1796070426852
     },
     {
       "id": "ee951f33-5dd9-4fe0-99d3-228771c237c9",
@@ -863,9 +1008,9 @@
       "invitationId": "6135a21e-f763-4b02-abd0-772238f4f025",
       "status": "pending",
       "attendingCount": 0,
-      "submittedAt": null,
+      "submittedAt": 1796050996117,
       "note": null,
-      "updatedAt": 1795954231717
+      "updatedAt": 1796093697473
     },
     {
       "id": "a04aea8b-8f30-402a-9942-6d9417dc0f1d",
@@ -924,20 +1069,31 @@
     {
       "id": "eb786eac-20e0-41ba-9424-220a9799fd8b",
       "invitationId": "eb786eac-20e0-41ba-9424-220a9799fd8b",
-      "status": "pending",
-      "attendingCount": 0,
+      "status": "confirmed",
+      "attendingCount": 2,
       "submittedAt": 1795959084140,
       "note": "A l'approche de votre mariage du 26 décembre 2026, le couple Jospin Ngongo et Mauwa byaru tiens à vous adresser ses félicitations les plus sincères. Que cette union soit le début d'une vie construite sur l'amour,  le respect,  la confiance et la complicité. ",
-      "updatedAt": 1795959994973
+      "isNew": false,
+      "updatedAt": 1795964860978
     },
     {
       "id": "f17a6c41-4276-470d-9482-5fff556c5d81",
       "invitationId": "f17a6c41-4276-470d-9482-5fff556c5d81",
+      "status": "confirmed",
+      "attendingCount": 2,
+      "submittedAt": 1796059950028,
+      "note": null,
+      "isNew": false,
+      "updatedAt": 1796059950028
+    },
+    {
+      "id": "52d92795-ec93-46c0-9c5e-c71d97e8c376",
+      "invitationId": "52d92795-ec93-46c0-9c5e-c71d97e8c376",
       "status": "pending",
       "attendingCount": 0,
       "submittedAt": null,
       "note": null,
-      "updatedAt": 1795955577842
+      "updatedAt": 1795966811368
     }
   ],
   "tables": [
@@ -967,7 +1123,7 @@
     },
     {
       "id": "107a4b5e-6743-457c-bb03-719dcf1b060f",
-      "name": "Table frère Etienne",
+      "name": "Table 1",
       "capacity": 8,
       "shape": "round",
       "x": 416.5336504520948,
@@ -975,11 +1131,11 @@
       "rotation": 0,
       "color": null,
       "createdAt": 1791286807445,
-      "updatedAt": 1791299639699
+      "updatedAt": 1796091611246
     },
     {
       "id": "168c117f-25e3-4559-bf1f-c4a07fc18747",
-      "name": "Table Frère Hannah",
+      "name": "Table 2",
       "capacity": 8,
       "shape": "round",
       "x": 417.09444320497937,
@@ -987,7 +1143,7 @@
       "rotation": 0,
       "color": null,
       "createdAt": 1791286854894,
-      "updatedAt": 1791299644085
+      "updatedAt": 1796091624057
     },
     {
       "id": "5e066ff1-8b88-441c-bdf6-03b08ec56ba9",
@@ -1003,7 +1159,7 @@
     },
     {
       "id": "b2934ebb-64ad-4e1b-8232-dd62d83f627a",
-      "name": "Table Amis Etienne",
+      "name": "Table Amis",
       "capacity": 8,
       "shape": "round",
       "x": 415.81789769651266,
@@ -1011,7 +1167,7 @@
       "rotation": 0,
       "color": null,
       "createdAt": 1791286956750,
-      "updatedAt": 1791299651672
+      "updatedAt": 1795965602426
     },
     {
       "id": "0693deb3-e6e6-4929-b66a-f450879003df",
